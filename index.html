@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘 뭐 먹지? (생년월일 기반 추천)</title>
+    <meta
+      name="description"
+      content="생년월일을 입력하면 오늘의 음식 추천을 제공합니다. 오늘 날짜+생년월일 기반으로 매일 일관된 추천!"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <main class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">🍽</div>
+          <div>
+            <h1>오늘 뭐 먹지?</h1>
+            <p class="subtitle">생년월일 + 오늘 날짜로 결정되는 오늘의 추천</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card">
+        <form id="form" class="form" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="label">생년월일</span>
+              <input
+                id="birthdate"
+                name="birthdate"
+                type="date"
+                inputmode="numeric"
+                required
+              />
+              <span class="hint">예: 1997-03-21</span>
+            </label>
+
+            <label class="field">
+              <span class="label">선호(선택)</span>
+              <select id="preference" name="preference">
+                <option value="any" selected>상관없음</option>
+                <option value="korean">한식</option>
+                <option value="japanese">일식</option>
+                <option value="chinese">중식</option>
+                <option value="western">양식</option>
+                <option value="light">가벼운 메뉴</option>
+                <option value="spicy">매운 메뉴</option>
+              </select>
+              <span class="hint">필터로 분위기만 살짝 조절해요</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="btnRecommend" class="btn primary" type="submit">
+              오늘의 음식 추천받기
+            </button>
+            <button id="btnReroll" class="btn ghost" type="button" disabled>
+              같은 조건으로 다시 뽑기
+            </button>
+          </div>
+
+          <div id="error" class="error" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="result" class="card result hidden" aria-live="polite">
+        <div class="resultTop">
+          <div class="pill" id="pillMeta"></div>
+          <div class="today" id="todayText"></div>
+        </div>
+
+        <div class="resultMain">
+          <div class="food">
+            <div class="foodName" id="foodName">-</div>
+            <div class="foodDesc" id="foodDesc"></div>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="resultFooter">
+          <div class="mini">
+            <div class="miniLabel">오늘의 한 줄</div>
+            <div class="miniText" id="oneLiner"></div>
+          </div>
+          <div class="mini">
+            <div class="miniLabel">추천 팁</div>
+            <div class="miniText" id="tip"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card history">
+        <div class="historyHead">
+          <h2>최근 추천</h2>
+          <button id="btnClear" class="btn tiny" type="button">
+            기록 지우기
+          </button>
+        </div>
+        <div id="historyList" class="historyList">
+          <div class="empty">아직 추천 기록이 없어요.</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          추천은 “재미”용이에요. 알레르기/건강/종교/식단 제약이 있다면 꼭
+          고려해서 선택하세요.
+        </p>
+      </footer>
+    </main>
+
+    <script defer src="./app.js"></script>
+  </body>
+</html>
